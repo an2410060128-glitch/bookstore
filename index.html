@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOOKSTORE - Nhà Sách Trực Tuyến</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="home">
+  <!-- Header / Thanh Menu -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="logo">BOOKSTORE</a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="index.html" class="nav-link active" aria-current="page">Trang chủ</a>
+          <a href="books.html" class="nav-link">Danh sách sách</a>
+        </nav>
+      </div>
+
+      <form class="header-search-form" id="headerSearchForm" role="search">
+        <input
+          type="search"
+          id="headerSearchInput"
+          class="header-search-input"
+          placeholder="Tìm kiếm sách..."
+          aria-label="Tìm kiếm sách"
+        />
+        <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="main-content">
+    <div class="container">
+      <!-- Banner giới thiệu -->
+      <section class="hero-banner" aria-label="Banner giới thiệu">
+        <div class="hero-banner-content">
+          <h1 class="hero-title">Nhà Sách Trực Tuyến - Tri Thức Trong Tầm Tay</h1>
+          <p class="hero-subtitle">
+            Khám phá những tựa sách hay chọn lọc về Văn học, Kinh tế và Kỹ năng sống dành cho mọi độc giả.
+          </p>
+          <a href="books.html" class="hero-cta">
+            Khám phá kho sách
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Khu vực Sách nổi bật (4 cuốn đầu tiên) -->
+      <section aria-labelledby="featured-heading">
+        <div class="section-header">
+          <h2 id="featured-heading" class="section-title">Sách nổi bật</h2>
+          <a href="books.html" class="section-link">
+            Xem tất cả sách <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div id="featuredBooksGrid" class="books-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 BOOKSTORE — Nhà Sách Trực Tuyến. Tri Thức Trong Tầm Tay.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Xem chi tiết sách -->
+  <div id="bookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-body">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng">×</button>
+        <div id="modalCover" class="modal-cover"></div>
+        <div class="modal-info">
+          <span id="modalCategory" class="modal-category"></span>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p id="modalAuthor" class="modal-author"></p>
+          <p id="modalPrice" class="modal-price"></p>
+          <p id="modalDescription" class="modal-description"></p>
+          <div class="modal-actions">
+            <a id="modalCategoryLink" href="books.html" class="btn-detail">Xem thêm cùng thể loại</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
