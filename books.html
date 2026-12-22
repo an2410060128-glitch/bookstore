@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh sách sách - BOOKSTORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="books">
+  <!-- Header / Thanh Menu -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="logo">BOOKSTORE</a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+          <a href="books.html" class="nav-link active" aria-current="page">Danh sách sách</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="main-content">
+    <div class="container">
+      <div class="catalog-meta">
+        <p id="catalogCountText">Đang tải danh sách sách...</p>
+      </div>
+
+      <!-- Lưới danh sách sách -->
+      <section aria-label="Danh sách sách">
+        <div id="booksCatalogGrid" class="books-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 BOOKSTORE — Nhà Sách Trực Tuyến. Tri Thức Trong Tầm Tay.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Xem chi tiết sách -->
+  <div id="bookModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-body">
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng">×</button>
+        <div id="modalCover" class="modal-cover"></div>
+        <div class="modal-info">
+          <span id="modalCategory" class="modal-category"></span>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <p id="modalAuthor" class="modal-author"></p>
+          <p id="modalPrice" class="modal-price"></p>
+          <p id="modalDescription" class="modal-description"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

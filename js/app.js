@@ -105,4 +105,17 @@
       featuredGrid.innerHTML = featuredBooks.map(renderBookCardHtml).join("");
     }
   }
+
+  // ---------- TRANG DANH SÁCH SÁCH ----------
+  if (pageType === "books") {
+    const catalogCountText = document.getElementById("catalogCountText");
+    const booksCatalogGrid = document.getElementById("booksCatalogGrid");
+
+    if (catalogCountText) {
+      catalogCountText.textContent = `Hiển thị ${BOOKS_DATA.length} / ${BOOKS_DATA.length} cuốn sách`;
+    }
+    if (booksCatalogGrid) {
+      booksCatalogGrid.innerHTML = BOOKS_DATA.map(renderBookCardHtml).join("");
+    }
+  }
 })();
