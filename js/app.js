@@ -62,17 +62,26 @@
   const modalAuthor = document.getElementById("modalAuthor");
   const modalPrice = document.getElementById("modalPrice");
   const modalDescription = document.getElementById("modalDescription");
+  const modalCategoryLink = document.getElementById("modalCategoryLink");
+  const modalFilterCategoryBtn = document.getElementById("modalFilterCategoryBtn");
+
+  let activeModalBook = null;
 
   function openBookModal(bookId) {
     const book = BOOKS_DATA.find((b) => b.id === Number(bookId));
     if (!book || !modalBackdrop) return;
 
+    activeModalBook = book;
     modalCover.innerHTML = renderBookCoverHtml(book);
     modalCategory.textContent = book.category;
     modalTitle.textContent = book.title;
     modalAuthor.textContent = `Tác giả: ${book.author}`;
     modalPrice.textContent = book.priceFormatted;
     modalDescription.textContent = book.description;
+
+    if (modalCategoryLink) {
+      modalCategoryLink.href = `books.html?category=${encodeURIComponent(book.category)}`;
+    }
 
     modalBackdrop.classList.add("open");
     modalBackdrop.setAttribute("aria-hidden", "false");
@@ -84,6 +93,7 @@
     modalBackdrop.classList.remove("open");
     modalBackdrop.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    activeModalBook = null;
   }
 
   if (modalCloseBtn) {
@@ -130,6 +140,7 @@
 
   // ---------- TRANG DANH SÁCH SÁCH ----------
   if (pageType === "books") {
+    const categoryFiltersEl = document.getElementById("categoryFilters");
     const catalogSearchInput = document.getElementById("catalogSearchInput");
     const catalogSearchClear = document.getElementById("catalogSearchClear");
     const catalogCountText = document.getElementById("catalogCountText");
@@ -137,8 +148,13 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const initialQuery = (urlParams.get("q") || "").trim();
+    const initialCatParam = (urlParams.get("category") || "").trim();
+    const initialCategory = BOOK_CATEGORIES.includes(initialCatParam)
+      ? initialCatParam
+      : "Tất cả";
 
     const state = {
+      category: initialCategory,
       query: initialQuery
     };
 
@@ -150,11 +166,33 @@
       catalogSearchClear.classList.toggle("visible", state.query.length > 0);
     }
 
+    function renderCategoryButtons() {
+      if (!categoryFiltersEl) return;
+      categoryFiltersEl.innerHTML = BOOK_CATEGORIES.map((category) => {
+        const isActive = state.category === category;
+        return `
+          <button
+            type="button"
+            class="filter-btn${isActive ? " active" : ""}"
+            data-category="${escapeHtml(category)}"
+            aria-pressed="${isActive}"
+          >
+            ${escapeHtml(category)}
+          </button>
+        `;
+      }).join("");
+    }
+
     function getFilteredBooks() {
       const normalizedQuery = normalizeText(state.query);
-      if (!normalizedQuery) return BOOKS_DATA;
 
       return BOOKS_DATA.filter((book) => {
+        const matchCategory =
+          state.category === "Tất cả" || book.category === state.category;
+
+        if (!matchCategory) return false;
+        if (!normalizedQuery) return true;
+
         const matchTitle = normalizeText(book.title).includes(normalizedQuery);
         const matchAuthor = normalizeText(book.author).includes(normalizedQuery);
         return matchTitle || matchAuthor;
@@ -166,8 +204,14 @@
       updateClearButton();
 
       if (catalogCountText) {
-        const querySuffix = state.query ? ` cho từ khóa "${state.query}"` : "";
-        catalogCountText.textContent = `Hiển thị ${filteredBooks.length} / ${BOOKS_DATA.length} cuốn sách${querySuffix}`;
+        const catSuffix =
+          state.category === "Tất cả"
+            ? ""
+            : ` trong thể loại "${state.category}"`;
+        const querySuffix = state.query
+          ? ` cho từ khóa "${state.query}"`
+          : "";
+        catalogCountText.textContent = `Hiển thị ${filteredBooks.length} / ${BOOKS_DATA.length} cuốn sách${catSuffix}${querySuffix}`;
       }
 
       if (!booksCatalogGrid) return;
@@ -177,7 +221,7 @@
           <div class="empty-state">
             <h3 class="empty-state-title">Không tìm thấy cuốn sách phù hợp</h3>
             <p class="empty-state-desc">
-              Thử đổi từ khóa tìm kiếm để xem toàn bộ kho sách.
+              Thử đổi từ khóa tìm kiếm hoặc chọn thể loại "Tất cả" để xem toàn bộ kho sách.
             </p>
             <button type="button" class="btn-reset" id="resetFiltersBtn">
               Hiển thị tất cả sách
@@ -186,12 +230,18 @@
         `;
         const resetBtn = document.getElementById("resetFiltersBtn");
         if (resetBtn) {
-          resetBtn.addEventListener("click", () => setQuery(""));
+          resetBtn.addEventListener("click", resetFilters);
         }
         return;
       }
 
       booksCatalogGrid.innerHTML = filteredBooks.map(renderBookCardHtml).join("");
+    }
+
+    function setCategory(category) {
+      state.category = category;
+      renderCategoryButtons();
+      renderCatalog();
     }
 
     function setQuery(value) {
@@ -203,6 +253,23 @@
         headerSearchInput.value = value;
       }
       renderCatalog();
+    }
+
+    function resetFilters() {
+      state.category = "Tất cả";
+      state.query = "";
+      if (catalogSearchInput) catalogSearchInput.value = "";
+      if (headerSearchInput) headerSearchInput.value = "";
+      renderCategoryButtons();
+      renderCatalog();
+    }
+
+    if (categoryFiltersEl) {
+      categoryFiltersEl.addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        setCategory(btn.dataset.category);
+      });
     }
 
     if (catalogSearchInput) {
@@ -231,6 +298,17 @@
       });
     }
 
+    if (modalFilterCategoryBtn) {
+      modalFilterCategoryBtn.addEventListener("click", () => {
+        if (activeModalBook) {
+          const cat = activeModalBook.category;
+          closeBookModal();
+          setCategory(cat);
+        }
+      });
+    }
+
+    renderCategoryButtons();
     renderCatalog();
   }
 })();

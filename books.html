@@ -45,8 +45,12 @@
   <!-- Nội dung chính -->
   <main class="main-content">
     <div class="container">
-      <!-- Thanh tìm kiếm sách -->
-      <section class="catalog-toolbar" aria-label="Tìm kiếm sách">
+      <!-- Thanh lọc thể loại và tìm kiếm -->
+      <section class="catalog-toolbar" aria-label="Bộ lọc và tìm kiếm sách">
+        <div id="categoryFilters" class="category-filters" role="group" aria-label="Lọc theo thể loại">
+          <!-- Render động từ BOOK_CATEGORIES -->
+        </div>
+
         <div class="catalog-search-wrapper">
           <input
             type="text"
@@ -97,6 +101,9 @@
           <p id="modalAuthor" class="modal-author"></p>
           <p id="modalPrice" class="modal-price"></p>
           <p id="modalDescription" class="modal-description"></p>
+          <div class="modal-actions">
+            <button type="button" id="modalFilterCategoryBtn" class="btn-detail">Lọc cùng thể loại</button>
+          </div>
         </div>
       </div>
     </div>

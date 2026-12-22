@@ -88,3 +88,5 @@ const BOOKS_DATA = [
       "Phương pháp khoa học và thực tiễn giúp hình thành thói quen tốt, loại bỏ thói quen xấu thông qua những cải thiện nhỏ bé chỉ 1% mỗi ngày."
   }
 ];
+
+const BOOK_CATEGORIES = ["Tất cả", "Văn học", "Kinh tế", "Kỹ năng"];
