@@ -1,6 +1,17 @@
 (function () {
   "use strict";
 
+  // Chuẩn hóa chuỗi tiếng Việt để hỗ trợ tìm kiếm cả có dấu và không dấu
+  function normalizeText(str) {
+    return String(str || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/đ/g, "d")
+      .replace(/Đ/g, "D")
+      .toLowerCase()
+      .trim();
+  }
+
   function escapeHtml(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -96,6 +107,8 @@
 
   // ==================== Khởi tạo theo từng trang ====================
   const pageType = document.body.dataset.page;
+  const headerSearchForm = document.getElementById("headerSearchForm");
+  const headerSearchInput = document.getElementById("headerSearchInput");
 
   // ---------- TRANG CHỦ ----------
   if (pageType === "home") {
@@ -104,18 +117,120 @@
       const featuredBooks = BOOKS_DATA.slice(0, 4);
       featuredGrid.innerHTML = featuredBooks.map(renderBookCardHtml).join("");
     }
+
+    if (headerSearchForm && headerSearchInput) {
+      headerSearchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = headerSearchInput.value.trim();
+        const target = q ? `books.html?q=${encodeURIComponent(q)}` : "books.html";
+        window.location.href = target;
+      });
+    }
   }
 
   // ---------- TRANG DANH SÁCH SÁCH ----------
   if (pageType === "books") {
+    const catalogSearchInput = document.getElementById("catalogSearchInput");
+    const catalogSearchClear = document.getElementById("catalogSearchClear");
     const catalogCountText = document.getElementById("catalogCountText");
     const booksCatalogGrid = document.getElementById("booksCatalogGrid");
 
-    if (catalogCountText) {
-      catalogCountText.textContent = `Hiển thị ${BOOKS_DATA.length} / ${BOOKS_DATA.length} cuốn sách`;
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQuery = (urlParams.get("q") || "").trim();
+
+    const state = {
+      query: initialQuery
+    };
+
+    if (catalogSearchInput) catalogSearchInput.value = state.query;
+    if (headerSearchInput) headerSearchInput.value = state.query;
+
+    function updateClearButton() {
+      if (!catalogSearchClear) return;
+      catalogSearchClear.classList.toggle("visible", state.query.length > 0);
     }
-    if (booksCatalogGrid) {
-      booksCatalogGrid.innerHTML = BOOKS_DATA.map(renderBookCardHtml).join("");
+
+    function getFilteredBooks() {
+      const normalizedQuery = normalizeText(state.query);
+      if (!normalizedQuery) return BOOKS_DATA;
+
+      return BOOKS_DATA.filter((book) => {
+        const matchTitle = normalizeText(book.title).includes(normalizedQuery);
+        const matchAuthor = normalizeText(book.author).includes(normalizedQuery);
+        return matchTitle || matchAuthor;
+      });
     }
+
+    function renderCatalog() {
+      const filteredBooks = getFilteredBooks();
+      updateClearButton();
+
+      if (catalogCountText) {
+        const querySuffix = state.query ? ` cho từ khóa "${state.query}"` : "";
+        catalogCountText.textContent = `Hiển thị ${filteredBooks.length} / ${BOOKS_DATA.length} cuốn sách${querySuffix}`;
+      }
+
+      if (!booksCatalogGrid) return;
+
+      if (filteredBooks.length === 0) {
+        booksCatalogGrid.innerHTML = `
+          <div class="empty-state">
+            <h3 class="empty-state-title">Không tìm thấy cuốn sách phù hợp</h3>
+            <p class="empty-state-desc">
+              Thử đổi từ khóa tìm kiếm để xem toàn bộ kho sách.
+            </p>
+            <button type="button" class="btn-reset" id="resetFiltersBtn">
+              Hiển thị tất cả sách
+            </button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("resetFiltersBtn");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", () => setQuery(""));
+        }
+        return;
+      }
+
+      booksCatalogGrid.innerHTML = filteredBooks.map(renderBookCardHtml).join("");
+    }
+
+    function setQuery(value) {
+      state.query = value;
+      if (catalogSearchInput && catalogSearchInput.value !== value) {
+        catalogSearchInput.value = value;
+      }
+      if (headerSearchInput && headerSearchInput.value !== value) {
+        headerSearchInput.value = value;
+      }
+      renderCatalog();
+    }
+
+    if (catalogSearchInput) {
+      catalogSearchInput.addEventListener("input", (e) => {
+        setQuery(e.target.value);
+      });
+    }
+
+    if (catalogSearchClear) {
+      catalogSearchClear.addEventListener("click", () => {
+        setQuery("");
+        if (catalogSearchInput) catalogSearchInput.focus();
+      });
+    }
+
+    if (headerSearchInput) {
+      headerSearchInput.addEventListener("input", (e) => {
+        setQuery(e.target.value);
+      });
+    }
+
+    if (headerSearchForm) {
+      headerSearchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (headerSearchInput) setQuery(headerSearchInput.value);
+      });
+    }
+
+    renderCatalog();
   }
 })();
