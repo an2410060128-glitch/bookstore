@@ -1,0 +1,7 @@
+services:
+  web:
+    build: .
+    image: bookstore-web
+    container_name: bookstore-web
+    ports:
+      - "8080:80"   # cổng máy thật : cổng trong container
