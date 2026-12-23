@@ -9,6 +9,9 @@ const blank = { title: "", author: "", category: "Văn học", price: "", stock:
 export default function Home() {
   const [books, setBooks] = useState(seedBooks);
   const [query, setQuery] = useState("");
+  const [sortBy, setSortBy] = useState("title");
+  const [sortDir, setSortDir] = useState("asc");
+  const [notice, setNotice] = useState("");
   const [modal, setModal] = useState(null);
   const [form, setForm] = useState(blank);
   const [ready, setReady] = useState(false);
