@@ -1,0 +1,7 @@
+[
+  { "id": 1, "title": "Nhà giả kim", "author": "Paulo Coelho", "category": "Văn học", "price": 79000, "stock": 24 },
+  { "id": 2, "title": "Tuổi trẻ đáng giá bao nhiêu", "author": "Rosie Nguyễn", "category": "Kỹ năng sống", "price": 86000, "stock": 18 },
+  { "id": 3, "title": "Dế Mèn phiêu lưu ký", "author": "Tô Hoài", "category": "Thiếu nhi", "price": 55000, "stock": 32 },
+  { "id": 4, "title": "Sapiens: Lược sử loài người", "author": "Yuval Noah Harari", "category": "Lịch sử", "price": 189000, "stock": 9 },
+  { "id": 5, "title": "Đi tìm lẽ sống", "author": "Viktor E. Frankl", "category": "Tâm lý", "price": 99000, "stock": 0 }
+]

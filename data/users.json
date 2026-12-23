@@ -1,0 +1,4 @@
+[
+  { "id": 1, "name": "Nguyễn Minh Anh", "email": "minhanh@example.com", "password": "demo123", "role": "admin" },
+  { "id": 2, "name": "Trần Gia Huy", "email": "giahuy@example.com", "password": "demo123", "role": "customer" }
+]
