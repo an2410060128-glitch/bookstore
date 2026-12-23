@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chi tiết sách - BOOKSTORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Serif:wght@700&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/book-detail.css" />
+</head>
+<body class="book-detail-page" data-page="book-detail">
+  <!-- Header / Thanh Menu -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="logo">BOOKSTORE</a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+          <a href="books.html" class="nav-link active">Danh sách sách</a>
+        </nav>
+      </div>
+
+      <form class="header-search-form" id="headerSearchForm" role="search">
+        <input
+          type="search"
+          id="headerSearchInput"
+          class="header-search-input"
+          placeholder="Tìm kiếm sách..."
+          aria-label="Tìm kiếm sách"
+        />
+        <button type="submit" class="header-search-btn" aria-label="Tìm kiếm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="book-detail-main">
+    <!-- Phần 1: Tổng quan sách -->
+    <section class="bd-overview-section" aria-label="Tổng quan sách">
+      <div class="bd-container">
+        <nav class="bd-breadcrumb" aria-label="Đường dẫn">
+          <a href="index.html">Trang chủ</a>
+          <span class="bd-breadcrumb-sep" aria-hidden="true">
+            <img src="assets/images/book-detail/chevron-right.svg" width="14" height="14" alt="" />
+          </span>
+          <a href="books.html">Danh sách sách</a>
+          <span class="bd-breadcrumb-sep" aria-hidden="true">
+            <img src="assets/images/book-detail/chevron-right.svg" width="14" height="14" alt="" />
+          </span>
+          <span class="bd-breadcrumb-current" id="bdBreadcrumbTitle">Nhà Giả Kim</span>
+        </nav>
+
+        <div class="bd-overview-grid">
+          <!-- Khu vực bìa sách -->
+          <div class="bd-cover-panel" id="bdCoverPanel"></div>
+
+          <!-- Thông tin và thao tác mua -->
+          <div class="bd-purchase-panel">
+            <div class="bd-heading-group">
+              <a href="books.html" class="bd-category-badge" id="bdCategoryBadge">VĂN HỌC</a>
+              <h1 class="bd-title" id="bdTitle">Nhà Giả Kim</h1>
+              <p class="bd-author-row">
+                <span class="bd-author-label">Tác giả:</span>
+                <span class="bd-author-name" id="bdAuthor">Paulo Coelho</span>
+              </p>
+              <div class="bd-rating-inline">
+                <div class="bd-stars" id="bdTopStars" aria-hidden="true"></div>
+                <span class="bd-rating-score-inline" id="bdTopRatingScore">4,8/5</span>
+                <a href="#reviews-section" class="bd-rating-count-inline" id="bdTopReviewCount">(24 đánh giá)</a>
+              </div>
+            </div>
+
+            <hr class="bd-divider" />
+
+            <div class="bd-price-stock">
+              <p class="bd-price" id="bdPrice">79.000đ</p>
+              <div class="bd-stock" id="bdStock">
+                <img src="assets/images/book-detail/check-in-stock.svg" width="16" height="16" alt="" />
+                <span>Còn hàng</span>
+              </div>
+            </div>
+
+            <div class="bd-buy-actions">
+              <label class="bd-qty-label" for="bdQtyValue">Số lượng</label>
+              <div class="bd-action-row">
+                <div class="bd-qty-stepper" role="group" aria-label="Chọn số lượng">
+                  <button
+                    type="button"
+                    class="bd-qty-btn"
+                    id="bdQtyDecrease"
+                    aria-label="Giảm số lượng"
+                    disabled
+                  >
+                    −
+                  </button>
+                  <output class="bd-qty-value" id="bdQtyValue" aria-live="polite">1</output>
+                  <button
+                    type="button"
+                    class="bd-qty-btn"
+                    id="bdQtyIncrease"
+                    aria-label="Tăng số lượng"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <button type="button" class="bd-add-to-cart" id="bdAddToCartBtn">
+                  <img src="assets/images/book-detail/cart.svg" width="21" height="21" alt="" />
+                  <span>Thêm vào giỏ</span>
+                </button>
+              </div>
+            </div>
+
+            <p class="bd-shipping-note">
+              <img src="assets/images/book-detail/truck.svg" width="18" height="18" alt="" />
+              <span>Phí và thời gian giao hàng được hiển thị khi thanh toán.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Phần 2: Giới thiệu và thông tin sách -->
+    <section class="bd-description-section" aria-labelledby="bdDescHeading">
+      <div class="bd-container bd-description-grid">
+        <div class="bd-description-content">
+          <h2 class="bd-section-title" id="bdDescHeading">Giới thiệu sách</h2>
+          <div id="bdDescriptionBody" class="bd-description-content"></div>
+        </div>
+
+        <aside class="bd-info-card" aria-labelledby="bdInfoCardHeading">
+          <h3 class="bd-info-card-title" id="bdInfoCardHeading">Thông tin sách</h3>
+          <dl class="bd-info-list">
+            <div class="bd-info-row">
+              <dt>Tác giả</dt>
+              <dd id="bdMetaAuthor">Paulo Coelho</dd>
+            </div>
+            <div class="bd-info-row">
+              <dt>Thể loại</dt>
+              <dd id="bdMetaCategory">Văn học</dd>
+            </div>
+            <div class="bd-info-row">
+              <dt>Ngôn ngữ</dt>
+              <dd id="bdMetaLanguage">Tiếng Việt</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Phần 3: Đánh giá của độc giả -->
+    <section class="bd-reviews-section" id="reviews-section" aria-labelledby="bdReviewsHeading">
+      <div class="bd-container">
+        <div class="bd-reviews-header">
+          <h2 class="bd-section-title" id="bdReviewsHeading">Đánh giá của độc giả</h2>
+          <button type="button" class="bd-write-review-btn" id="bdWriteReviewBtn">
+            <img src="assets/images/book-detail/pen.svg" width="17" height="17" alt="" />
+            <span>Viết đánh giá</span>
+          </button>
+        </div>
+
+        <div class="bd-reviews-grid">
+          <!-- Tổng quan điểm số -->
+          <div class="bd-rating-summary">
+            <div class="bd-rating-average">
+              <span class="bd-rating-big" id="bdSummaryScore">4,8</span>
+              <span class="bd-rating-out-of">/ 5</span>
+            </div>
+
+            <div class="bd-rating-meta-row">
+              <div class="bd-stars" id="bdSummaryStars" aria-hidden="true"></div>
+              <span id="bdSummaryCount">24 đánh giá</span>
+            </div>
+
+            <div class="bd-distribution" id="bdDistributionList"></div>
+          </div>
+
+          <!-- Nhận xét gần đây -->
+          <div class="bd-recent-reviews">
+            <h3 class="bd-recent-title">Nhận xét gần đây</h3>
+            <div class="bd-reviews-list" id="bdReviewsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chân trang -->
+  <footer class="bd-footer">
+    <div class="bd-footer-inner">
+      <span class="bd-footer-brand">BOOKSTORE</span>
+      <span class="bd-footer-copy">© 2026 Bookstore</span>
+    </div>
+  </footer>
+
+  <!-- Modal Viết đánh giá -->
+  <div
+    id="bdReviewModal"
+    class="modal-backdrop bd-review-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="bdReviewModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog">
+      <div class="bd-review-modal-body">
+        <button type="button" class="modal-close" id="bdReviewModalClose" aria-label="Đóng">×</button>
+        <h3 class="bd-review-modal-title" id="bdReviewModalTitle">Viết đánh giá</h3>
+        <form id="bdReviewForm" novalidate>
+          <div class="bd-form-group">
+            <label class="bd-form-label">Đánh giá của bạn</label>
+            <div class="bd-star-picker" id="bdStarPicker" role="radiogroup" aria-label="Chọn số sao"></div>
+          </div>
+          <div class="bd-form-group">
+            <label class="bd-form-label" for="bdReviewerInput">Họ và tên</label>
+            <input
+              type="text"
+              id="bdReviewerInput"
+              class="bd-form-input"
+              placeholder="Nhập tên của bạn"
+              required
+            />
+          </div>
+          <div class="bd-form-group">
+            <label class="bd-form-label" for="bdReviewCommentInput">Nhận xét</label>
+            <textarea
+              id="bdReviewCommentInput"
+              class="bd-form-textarea"
+              placeholder="Chia sẻ cảm nhận của bạn về cuốn sách..."
+              required
+            ></textarea>
+            <small class="bd-form-error" id="bdReviewError"></small>
+          </div>
+          <div class="bd-modal-actions">
+            <button type="button" class="bd-btn-cancel" id="bdReviewCancelBtn">Hủy</button>
+            <button type="submit" class="bd-btn-submit">Gửi đánh giá</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="bdToast" class="bd-toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/book-detail.js"></script>
+</body>
+</html>
