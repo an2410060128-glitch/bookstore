@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập - BOOKSTORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">BOOKSTORE</a>
+    </div>
+  </header>
+  <main class="main-content">
+    <form id="login-form" class="card" novalidate>
+      <h1>Đăng nhập</h1>
+      <p id="message" role="alert"></p>
+      <label for="email">Email</label><input id="email" type="email" autocomplete="email"><small id="email-error"></small>
+      <label for="password">Mật khẩu</label><input id="password" type="password" autocomplete="current-password"><small id="password-error"></small>
+      <button class="btn-detail">Đăng nhập</button>
+      <p>Chưa có tài khoản? <a href="register.html">Đăng ký</a></p>
+    </form>
+  </main>
+  <script src="js/auth.js"></script>
+</body>
+</html>
