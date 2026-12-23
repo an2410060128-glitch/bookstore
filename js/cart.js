@@ -85,6 +85,7 @@
           <span>${cart[book.id]}</span>
           <button type="button" data-step="1" aria-label="Tăng số lượng">+</button>
         </div>
+        <strong class="cart-line">${formatPrice(book.price * cart[book.id])}</strong>
         <button type="button" class="cart-remove">Xóa</button>`;
 
       row.querySelectorAll("[data-step]").forEach((button) => {
@@ -101,6 +102,9 @@
       });
       list.append(row);
     });
+
+    const total = items.reduce((sum, book) => sum + book.price * cart[book.id], 0);
+    summary.textContent = "Tổng tiền: " + formatPrice(total);
   }
 
   addButtons();
