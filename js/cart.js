@@ -81,10 +81,20 @@
         <div class="cart-name"><strong>${book.title}</strong><span>${book.author}</span></div>
         <span>${book.priceFormatted}</span>
         <div class="cart-qty">
+          <button type="button" data-step="-1" aria-label="Giảm số lượng">−</button>
           <span>${cart[book.id]}</span>
+          <button type="button" data-step="1" aria-label="Tăng số lượng">+</button>
         </div>
         <button type="button" class="cart-remove">Xóa</button>`;
 
+      row.querySelectorAll("[data-step]").forEach((button) => {
+        const step = Number(button.dataset.step);
+        button.disabled = step < 0 && cart[book.id] === 1;
+        button.addEventListener("click", () => {
+          cart[book.id] += step;
+          saveCart(cart);
+        });
+      });
       row.querySelector(".cart-remove").addEventListener("click", () => {
         delete cart[book.id];
         saveCart(cart);
