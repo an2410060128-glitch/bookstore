@@ -1,0 +1,70 @@
+name: CI - Syntax Check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  syntax-check:
+    name: Check HTML / CSS / JS syntax
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check HTML syntax
+        run: |
+          set -euo pipefail
+          mapfile -t HTML_FILES < <(find . -type f -name '*.html' -not -path './.git/*' -not -path './node_modules/*' | sort)
+          if [ "${#HTML_FILES[@]}" -eq 0 ]; then
+            echo "No HTML files found."
+            exit 0
+          fi
+          npx --yes htmlhint \
+            --rules doctype-first,tagname-lowercase,attr-value-double-quotes,attr-no-dupes,tag-pair,id-unique,src-not-empty \
+            "${HTML_FILES[@]}"
+
+      - name: Check CSS syntax
+        run: |
+          set -euo pipefail
+          mapfile -t CSS_FILES < <(find . -type f -name '*.css' -not -path './.git/*' -not -path './node_modules/*' | sort)
+          if [ "${#CSS_FILES[@]}" -eq 0 ]; then
+            echo "No CSS files found."
+            exit 0
+          fi
+          npm install --no-save --no-package-lock postcss
+          node -e '
+            const fs = require("fs");
+            const postcss = require("postcss");
+            const files = process.argv.slice(1);
+            let hasError = false;
+            for (const file of files) {
+              try {
+                postcss.parse(fs.readFileSync(file, "utf8"), { from: file });
+                console.log("OK:", file);
+              } catch (err) {
+                console.error("ERROR:", file, "-", err.message);
+                hasError = true;
+              }
+            }
+            if (hasError) process.exit(1);
+          ' "${CSS_FILES[@]}"
+
+      - name: Check JS syntax
+        run: |
+          set -euo pipefail
+          mapfile -t JS_FILES < <(find . -type f -name '*.js' -not -path './.git/*' -not -path './node_modules/*' | sort)
+          if [ "${#JS_FILES[@]}" -eq 0 ]; then
+            echo "No JS files found."
+            exit 0
+          fi
+          for file in "${JS_FILES[@]}"; do
+            node --check "$file"
+            echo "OK: $file"
+          done
