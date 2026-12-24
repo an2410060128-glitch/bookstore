@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đặt hàng thành công | BOOKSTORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/checkout.css" />
+</head>
+<body>
+  <!-- Thanh menu trên cùng -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-logo" aria-label="BOOKSTORE - Trang chủ">
+          <svg
+            class="brand-icon"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect width="28" height="28" rx="7" fill="#1E3A8A" />
+            <path
+              d="M7 9.25C7 8.55964 7.55964 8 8.25 8H12.5C13.3284 8 14 8.67157 14 9.5V20C13.45 19.35 12.62 19 11.75 19H8.25C7.55964 19 7 18.4404 7 17.75V9.25Z"
+              stroke="white"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M21 9.25C21 8.55964 20.4404 8 19.75 8H15.5C14.6716 8 14 8.67157 14 9.5V20C14.55 19.35 15.38 19 16.25 19H19.75C20.4404 19 21 18.4404 21 17.75V9.25Z"
+              stroke="white"
+              stroke-width="1.6"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span class="brand-wordmark">BOOKSTORE</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="index.html" class="nav-link">Trang chủ</a>
+          <a href="books.html" class="nav-link">Danh sách sách</a>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <div class="header-security">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Thanh toán an toàn</span>
+        </div>
+        <button type="button" class="cart-badge-btn" aria-label="Giỏ hàng hiện có 0 sản phẩm">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="page-main">
+    <div class="container">
+      <!-- Đường dẫn & Thanh tiến trình -->
+      <div class="page-header">
+        <div class="page-header-top">
+          <nav class="breadcrumb" aria-label="Đường dẫn trang">
+            <a href="index.html">Trang chủ</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <a href="checkout.html">Thanh toán</a>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <span class="breadcrumb-current" aria-current="page">Hoàn tất</span>
+          </nav>
+
+          <ol class="checkout-steps" aria-label="Các bước thanh toán">
+            <li class="step-item step-done">
+              <span class="step-dot">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="step-label">Giỏ hàng</span>
+            </li>
+            <li class="step-line step-line-done" aria-hidden="true"></li>
+            <li class="step-item step-done">
+              <span class="step-dot">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="step-label">Thanh toán</span>
+            </li>
+            <li class="step-line step-line-done" aria-hidden="true"></li>
+            <li class="step-item step-active">
+              <span class="step-dot">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span class="step-label">Hoàn tất</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Khung xác nhận đặt hàng thành công -->
+      <section class="success-wrapper" aria-labelledby="successTitle">
+        <div class="success-card">
+          <div class="success-icon-wrap" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+
+          <h1 id="successTitle" class="success-title">Đặt hàng thành công!</h1>
+          <p class="success-subtitle">
+            Cảm ơn bạn đã mua sách tại <strong>BOOKSTORE</strong>. Đơn hàng của bạn đã được ghi nhận và đang chờ xử lý để giao đến bạn sớm nhất.
+          </p>
+
+          <div class="order-code-pill">
+            <span>Mã đơn hàng:</span>
+            <strong id="orderCode">BS-20261224-01</strong>
+          </div>
+
+          <!-- Thông tin chi tiết đơn hàng -->
+          <div class="success-details-grid">
+            <div class="success-panel">
+              <h2 class="success-panel-title">Thông tin nhận hàng</h2>
+              <div class="success-info-list" id="orderInfoList">
+                <div class="modal-summary-row">
+                  <span>Trạng thái</span>
+                  <strong class="text-navy">Đã xác nhận đơn hàng</strong>
+                </div>
+                <div class="modal-summary-row">
+                  <span>Thanh toán</span>
+                  <strong>Thanh toán khi nhận hàng (COD)</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="success-panel">
+              <h2 class="success-panel-title">Sản phẩm đã đặt</h2>
+              <div class="product-item">
+                <div class="product-thumb-wrap success-thumb">
+                  <img
+                    src="assets/nha-gia-kim.jpg"
+                    alt="Bìa sách Nhà Giả Kim - Paulo Coelho"
+                    class="product-thumb"
+                    id="orderProductImage"
+                    width="60"
+                    height="90"
+                  />
+                </div>
+                <div class="product-info">
+                  <h3 class="product-title" id="orderProductTitle">Nhà Giả Kim</h3>
+                  <p class="product-author" id="orderProductAuthor">Tác giả: Paulo Coelho</p>
+                  <div class="product-meta">
+                    <span class="product-qty">Số lượng: <strong id="orderProductQty">x1</strong></span>
+                    <span class="product-price" id="orderProductPrice">79.000đ</span>
+                  </div>
+                </div>
+              </div>
+
+              <hr class="summary-divider success-divider" />
+
+              <div class="price-breakdown">
+                <div class="price-row">
+                  <span class="price-label">Tạm tính</span>
+                  <span class="price-value" id="orderSubtotal">79.000đ</span>
+                </div>
+                <div class="price-row">
+                  <span class="price-label">Phí vận chuyển</span>
+                  <span class="price-value" id="orderShipping">15.000đ</span>
+                </div>
+              </div>
+
+              <div class="success-total-row">
+                <span class="total-label">Tổng cộng</span>
+                <span class="success-total-value" id="orderTotal">94.000đ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="success-actions">
+            <a href="books.html" class="btn-primary btn-link">Tiếp tục mua sắm</a>
+            <a href="index.html" class="btn-secondary btn-link">Về trang chủ</a>
+          </div>
+
+          <div class="summary-trust">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span>Dự kiến giao hàng trong 2 – 4 ngày làm việc. Cam kết sách chính hãng 100%.</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Chân trang tối giản -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 BOOKSTORE. Bản quyền thuộc về BookStore Việt Nam.</p>
+      <div class="footer-links">
+        <a href="#chinh-sach-giao-hang">Chính sách giao hàng</a>
+        <a href="#chinh-sach-doi-tra">Chính sách đổi trả</a>
+        <a href="#ho-tro">Hỗ trợ khách hàng</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function escapeHtml(text) {
+        const div = document.createElement("div");
+        div.textContent = text;
+        return div.innerHTML;
+      }
+
+      let raw = null;
+      try {
+        raw = sessionStorage.getItem("lastOrder");
+      } catch (e) {
+        raw = null;
+      }
+
+      if (!raw) return;
+
+      let order = null;
+      try {
+        order = JSON.parse(raw);
+      } catch (e) {
+        return;
+      }
+
+      if (!order) return;
+
+      const orderCodeEl = document.getElementById("orderCode");
+      const infoListEl = document.getElementById("orderInfoList");
+
+      if (order.orderCode && orderCodeEl) {
+        orderCodeEl.textContent = order.orderCode;
+      }
+
+      if (infoListEl) {
+        const rows = [];
+        if (order.fullName) {
+          rows.push(`<div class="modal-summary-row"><span>Người nhận</span><strong>${escapeHtml(order.fullName)}</strong></div>`);
+        }
+        if (order.phone) {
+          rows.push(`<div class="modal-summary-row"><span>Số điện thoại</span><strong>${escapeHtml(order.phone)}</strong></div>`);
+        }
+        if (order.address) {
+          rows.push(`<div class="modal-summary-row"><span>Địa chỉ giao hàng</span><strong>${escapeHtml(order.address)}</strong></div>`);
+        }
+        if (order.paymentMethod) {
+          rows.push(`<div class="modal-summary-row"><span>Phương thức thanh toán</span><strong>${escapeHtml(order.paymentMethod)}</strong></div>`);
+        }
+        if (order.createdAt) {
+          rows.push(`<div class="modal-summary-row"><span>Thời gian đặt</span><strong>${escapeHtml(order.createdAt)}</strong></div>`);
+        }
+        if (order.note) {
+          rows.push(`<div class="modal-summary-row"><span>Ghi chú</span><strong>${escapeHtml(order.note)}</strong></div>`);
+        }
+        rows.push(`<div class="modal-summary-row"><span>Trạng thái</span><strong class="text-navy">Đã xác nhận đơn hàng</strong></div>`);
+        infoListEl.innerHTML = rows.join("");
+      }
+
+      if (order.product) {
+        const titleEl = document.getElementById("orderProductTitle");
+        const authorEl = document.getElementById("orderProductAuthor");
+        const qtyEl = document.getElementById("orderProductQty");
+        const priceEl = document.getElementById("orderProductPrice");
+        const imgEl = document.getElementById("orderProductImage");
+
+        if (titleEl && order.product.title) titleEl.textContent = order.product.title;
+        if (authorEl && order.product.author) authorEl.textContent = `Tác giả: ${order.product.author}`;
+        if (qtyEl && order.product.qty) qtyEl.textContent = `x${order.product.qty}`;
+        if (priceEl && order.product.price) priceEl.textContent = order.product.price;
+        if (imgEl && order.product.image) imgEl.src = order.product.image;
+      }
+
+      const subtotalEl = document.getElementById("orderSubtotal");
+      const shippingEl = document.getElementById("orderShipping");
+      const totalEl = document.getElementById("orderTotal");
+
+      if (subtotalEl && order.subtotal) subtotalEl.textContent = order.subtotal;
+      if (shippingEl && order.shipping) shippingEl.textContent = order.shipping;
+      if (totalEl && order.total) totalEl.textContent = order.total;
+    })();
+  </script>
+</body>
+</html>
