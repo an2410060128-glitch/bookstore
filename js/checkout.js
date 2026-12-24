@@ -17,7 +17,7 @@
   let selectedWallet = "MoMo";
 
   const paymentLabels = {
-    cod: "Thanh toán khi nhận hàng (COD)",
+    cod: "Thanh toán khi nhận hàng - COD",
     qr: "Chuyển khoản ngân hàng qua mã QR",
     wallet: () => `Ví điện tử (${selectedWallet})`,
   };
