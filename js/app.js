@@ -36,17 +36,22 @@
   }
 
   function renderBookCardHtml(book) {
+    const detailUrl = `book-detail.html?id=${encodeURIComponent(book.id)}`;
     return `
       <article class="book-card" data-book-id="${book.id}">
-        ${renderBookCoverHtml(book)}
+        <a href="${detailUrl}" aria-label="Xem chi tiết ${escapeHtml(book.title)}">
+          ${renderBookCoverHtml(book)}
+        </a>
         <div class="book-info">
-          <h3 class="book-title" title="${escapeHtml(book.title)}">${escapeHtml(book.title)}</h3>
+          <h3 class="book-title" title="${escapeHtml(book.title)}">
+            <a href="${detailUrl}">${escapeHtml(book.title)}</a>
+          </h3>
           <p class="book-author">${escapeHtml(book.author)}</p>
           <div class="book-footer">
             <span class="book-price">${escapeHtml(book.priceFormatted)}</span>
-            <button type="button" class="btn-detail" data-action="detail" data-book-id="${book.id}">
+            <a href="${detailUrl}" class="btn-detail">
               Xem chi tiết
-            </button>
+            </a>
           </div>
         </div>
       </article>
